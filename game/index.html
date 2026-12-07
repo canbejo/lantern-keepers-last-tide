@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<!-- Entry page for The Lantern Keeper's Last Tide point-and-click adventure. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Lantern Keeper's Last Tide</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-shell" role="application" aria-label="The Lantern Keeper's Last Tide">
+    <header id="top-hud">
+      <div class="hud-left">
+        <span class="title-crest">The Lantern Keeper's Last Tide</span>
+        <span id="scene-badge" class="scene-badge">Harbour Dock at Dusk</span>
+      </div>
+      <div class="hud-journal">
+        <span class="journal-tag">Journal</span>
+        <span id="objective-text" class="objective-text">Talk to Ferryman Bram on the harbour dock.</span>
+      </div>
+      <div class="hud-controls">
+        <button id="hint-btn" type="button" class="hud-btn" title="Show next story clue (H)">Hint</button>
+        <button id="mute-btn" type="button" class="hud-btn" aria-pressed="false" title="Toggle coastal ambience and effects (M)">Sound: On</button>
+      </div>
+    </header>
+
+    <main id="viewport-wrap">
+      <canvas id="scene-canvas" width="1280" height="524"></canvas>
+
+      <section id="title-screen" class="title-overlay">
+        <div class="title-card">
+          <p class="title-kicker">A Coastal Point-and-Click Adventure</p>
+          <h1>The Lantern Keeper's Last Tide</h1>
+          <p class="title-story">
+            A fierce dusk squall is closing in on Greywater Cove, and the great harbour lighthouse has gone dark.
+            As young lantern keeper Wren, speak with old Ferryman Bram, gather what the storm took, and relight
+            the beacon before the fishing fleet misses the channel.
+          </p>
+          <button id="start-btn" type="button" class="primary-btn">Begin the Watch</button>
+          <p class="title-controls">Click hotspots with Look / Take / Use / Talk · Double-click for quick action · Keys 1-4</p>
+        </div>
+      </section>
+
+      <aside id="ending-card" class="ending-card hidden" aria-live="polite">
+        <p class="ending-kicker">The End</p>
+        <h2>The Fleet Is Safe</h2>
+        <p class="ending-note">
+          Golden light sweeps across the dark shoals as every lantern-lit hull rounds the breakwater into calm harbour water.
+        </p>
+        <button id="restart-btn" type="button" class="primary-btn small-btn">Play Again</button>
+      </aside>
+    </main>
+
+    <section id="dialogue-panel" aria-live="polite">
+      <div class="speaker-col">
+        <canvas id="portrait-canvas" width="72" height="72"></canvas>
+        <div class="speaker-meta">
+          <div id="speaker-name" class="speaker-name">Wren</div>
+          <div id="speaker-role" class="speaker-role">Lantern Keeper</div>
+        </div>
+      </div>
+      <div class="dialogue-body">
+        <p id="dialogue-text" class="dialogue-text"></p>
+        <div id="dialogue-choices" class="dialogue-choices hidden"></div>
+      </div>
+    </section>
+
+    <footer id="control-deck">
+      <div class="verb-section">
+        <div class="verb-grid" role="group" aria-label="Action verbs">
+          <button type="button" class="verb-btn active" data-verb="look"><span class="verb-key">1</span>Look</button>
+          <button type="button" class="verb-btn" data-verb="take"><span class="verb-key">2</span>Take</button>
+          <button type="button" class="verb-btn" data-verb="use"><span class="verb-key">3</span>Use</button>
+          <button type="button" class="verb-btn" data-verb="talk"><span class="verb-key">4</span>Talk</button>
+        </div>
+        <div id="action-line" class="action-line">Look at ...</div>
+      </div>
+
+      <div class="inventory-section">
+        <div class="inventory-header">
+          <span class="inv-label">Keeper's Satchel</span>
+          <span class="inv-tip">Select an item, then click a hotspot to use it</span>
+        </div>
+        <div id="inventory-list" class="inventory-list" role="list"></div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="src/audio.js"></script>
+  <script src="src/dialogue.js"></script>
+  <script src="src/puzzles.js"></script>
+  <script src="src/characters.js"></script>
+  <script src="src/art.js"></script>
+  <script src="src/input.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>

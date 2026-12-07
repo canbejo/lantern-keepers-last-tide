@@ -1,0 +1,477 @@
+/* Coastal slate-and-brass layout and typography for The Lantern Keeper's Last Tide. */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  background: #08121a;
+  color: #f3e8d2;
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#game-shell {
+  width: 1280px;
+  height: 800px;
+  max-width: 100vw;
+  max-height: 100vh;
+  display: grid;
+  grid-template-rows: 44px 524px 116px 116px;
+  background: #0d1a24;
+  border: 1px solid #354c5a;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.72);
+  position: relative;
+}
+
+/* Top atmospheric HUD bar */
+#top-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 0 16px;
+  background: linear-gradient(180deg, #132533 0%, #0d1b26 100%);
+  border-bottom: 1px solid #3a5260;
+}
+
+.hud-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.title-crest {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #f3cb7e;
+  text-transform: uppercase;
+}
+
+.scene-badge {
+  font-size: 12px;
+  font-weight: 600;
+  color: #b7d2dc;
+  background: rgba(25, 48, 62, 0.85);
+  border: 1px solid #416272;
+  padding: 3px 10px;
+  border-radius: 99px;
+}
+
+.hud-journal {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+  justify-content: center;
+}
+
+.journal-tag {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #16232d;
+  background: #d8a95c;
+  padding: 2px 7px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.objective-text {
+  font-size: 13.5px;
+  color: #efe2c8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hud-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.hud-btn {
+  background: #1a2f3d;
+  color: #f1e3c4;
+  border: 1px solid #597685;
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+}
+
+.hud-btn:hover {
+  background: #274457;
+  border-color: #e6ba6b;
+}
+
+/* Main painted canvas stage */
+#viewport-wrap {
+  position: relative;
+  width: 1280px;
+  height: 524px;
+  overflow: hidden;
+  background: #0a1620;
+}
+
+#scene-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Title screen overlay */
+.title-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 42%, rgba(16, 33, 46, 0.72), rgba(7, 15, 23, 0.9));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+
+.title-card {
+  width: 660px;
+  padding: 32px 38px;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(18, 34, 46, 0.96), rgba(11, 21, 30, 0.98));
+  border: 2px solid #cfa056;
+  border-radius: 12px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+.title-kicker {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #e4b565;
+  margin-bottom: 10px;
+}
+
+.title-card h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 34px;
+  color: #fff2d4;
+  letter-spacing: 0.03em;
+  margin-bottom: 16px;
+}
+
+.title-story {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  line-height: 1.58;
+  color: #d7e2e6;
+  margin-bottom: 24px;
+}
+
+.title-controls {
+  margin-top: 16px;
+  font-size: 12.5px;
+  color: #9ab3bf;
+}
+
+.primary-btn {
+  background: linear-gradient(180deg, #e5b660 0%, #c18736 100%);
+  color: #161c22;
+  border: 1px solid #ffe09e;
+  border-radius: 8px;
+  padding: 11px 28px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  transition: transform 0.1s, filter 0.12s;
+}
+
+.primary-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.small-btn {
+  padding: 7px 18px;
+  font-size: 13.5px;
+}
+
+/* Compact non-overlapping Ending card in upper-right sky */
+.ending-card {
+  position: absolute;
+  top: 16px;
+  right: 22px;
+  width: 390px;
+  padding: 14px 18px;
+  background: linear-gradient(180deg, rgba(16, 32, 44, 0.92), rgba(10, 20, 29, 0.94));
+  border: 2px solid #e6b865;
+  border-radius: 10px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+  z-index: 15;
+}
+
+.ending-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #f3c874;
+  margin-bottom: 2px;
+}
+
+.ending-card h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 21px;
+  color: #fff4d8;
+  margin-bottom: 6px;
+}
+
+.ending-note {
+  font-size: 13px;
+  line-height: 1.42;
+  color: #d5e2e6;
+  margin-bottom: 10px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Dialogue Panel */
+#dialogue-panel {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 20px;
+  background: linear-gradient(180deg, #12212d 0%, #0d1822 100%);
+  border-top: 2px solid #b88b47;
+  border-bottom: 1px solid #2b414f;
+}
+
+.speaker-col {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-right: 1px solid #2d4452;
+  padding-right: 14px;
+}
+
+#portrait-canvas {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+}
+
+.speaker-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #f4ca78;
+}
+
+.speaker-role {
+  font-size: 12px;
+  color: #93b0bd;
+  margin-top: 2px;
+}
+
+.dialogue-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.dialogue-text {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16.5px;
+  line-height: 1.38;
+  color: #f7ecd6;
+}
+
+.dialogue-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.choice-btn {
+  background: rgba(27, 48, 62, 0.92);
+  color: #fae8be;
+  border: 1px solid #c99a52;
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+}
+
+.choice-btn:hover {
+  background: #365a70;
+  border-color: #ffe097;
+  color: #ffffff;
+}
+
+/* Bottom Control Deck: Verb Bar + Inventory Strip */
+#control-deck {
+  display: grid;
+  grid-template-columns: 390px 1fr;
+  gap: 18px;
+  padding: 10px 20px;
+  background: linear-gradient(180deg, #0e1a24 0%, #09121a 100%);
+  align-items: center;
+}
+
+.verb-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-right: 1px solid #2a3f4c;
+  padding-right: 18px;
+}
+
+.verb-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.verb-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #172a37;
+  color: #dbe6ea;
+  border: 1px solid #486373;
+  border-radius: 7px;
+  padding: 11px 8px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+}
+
+.verb-btn:hover {
+  background: #233f52;
+  border-color: #d9ac5e;
+}
+
+.verb-btn.active {
+  background: linear-gradient(180deg, #dca954 0%, #b57c30 100%);
+  color: #131b22;
+  border-color: #ffe09c;
+  box-shadow: 0 0 12px rgba(236, 182, 86, 0.35);
+}
+
+.verb-key {
+  font-size: 11px;
+  opacity: 0.75;
+  padding: 1px 4px;
+  border-radius: 3px;
+  border: 1px solid currentColor;
+}
+
+.action-line {
+  font-size: 13px;
+  font-weight: 600;
+  color: #f0c878;
+  background: rgba(20, 36, 48, 0.85);
+  border: 1px solid #2e4857;
+  border-radius: 5px;
+  padding: 5px 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.inventory-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.inventory-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.inv-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #d9ae62;
+}
+
+.inv-tip {
+  font-size: 12px;
+  color: #8ca7b5;
+}
+
+.inventory-list {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+}
+
+.inv-slot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 174px;
+  height: 62px;
+  padding: 6px 14px 6px 10px;
+  background: linear-gradient(180deg, #182b39 0%, #111f2a 100%);
+  border: 1.5px solid #5b7888;
+  border-radius: 9px;
+  color: #f5ead4;
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s, box-shadow 0.12s;
+}
+
+.inv-slot:hover {
+  border-color: #e6ba6b;
+  background: #213a4c;
+}
+
+.inv-slot.selected {
+  border-color: #ffd982;
+  background: #2b4454;
+  box-shadow: 0 0 14px rgba(255, 208, 114, 0.45);
+}
+
+.inv-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+.inv-name {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #f8edd6;
+  white-space: nowrap;
+}
